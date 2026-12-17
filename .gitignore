@@ -1,0 +1,36 @@
+# 开发产物
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 运行时数据（演示数据、诊断报告、日志）
+.runtime/
+.nadeassist-data/
+/NadeAssist/
+pytest-of-*/
+*.log
+
+# 用户私密内容，绝不提交
+docs/samples/
+*.db
+*.db-wal
+*.db-shm
+nadeassist-diagnostics.json
+
+.env*
+*.sqlite*
+*.nadepack
+*.mp4
+*.mkv
+*.zip
+*.exe
+*.dll
+*.pem
+*.key
+mapcache/

@@ -1,0 +1,14 @@
+# 运行依赖（最小集）
+PySide6-Essentials>=6.7
+# QtMultimedia（QMediaPlayer/QVideoWidget）在 Addons 里，缺了它只能看静帧、不能播放音视频
+PySide6-Addons>=6.7
+yt-dlp>=2024.1
+
+# 扫码配对，缺少时可手输地址和配对码
+reportlab>=4.0,<5
+
+# 开发/测试
+pytest>=8.0
+
+# 可选：第二级镜头切分（P4，未在本版启用）
+# scenedetect>=0.6

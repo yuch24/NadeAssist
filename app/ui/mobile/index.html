@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c131e">
+<title>NadeAssist · 手机查询</title>
+<style>
+:root{color-scheme:dark;--bg:#0c131e;--box:#162231;--line:#2c3e52;--blue:#54b6ff;--dim:#a5b7cb}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:var(--bg);color:#eff5fc;margin:0 auto;max-width:650px;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+header,.row,.summary{display:flex;align-items:center;gap:8px}
+header{height:62px;font-size:18px;letter-spacing:-.4px}
+header b:before{content:"";display:inline-block;width:7px;height:16px;transform:skew(-20deg);border-radius:2px;background:var(--blue);margin:0 8px 0 3px}
+header span{font-size:12px;color:var(--dim);margin-right:auto}
+button,input,select{border:1px solid var(--line);border-radius:11px;color:inherit;background:var(--box);font:inherit;padding:9px 11px;min-height:43px;min-width:0}
+button{cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button:active{filter:brightness(1.3)}
+button[aria-pressed=true]{background:#14365a;color:#83caff;border-color:#368bd0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue)}
+input,select{flex:1;width:100%;font-size:16px}
+#login{margin:14vh auto 0;max-width:340px}
+h1{font-size:23px;margin:10px 0;line-height:1.38;overflow-wrap:anywhere}
+p,small,.summary{color:var(--dim)}
+#login input{letter-spacing:4px;text-align:center;font-size:22px}
+#login button{margin-top:12px;width:100%;background:#1476d3;font-weight:600}
+#message{color:#ffbd71;overflow-wrap:anywhere}
+.row{margin-bottom:10px}
+#mode{gap:5px;padding:4px;background:var(--box);border-radius:13px}
+#mode button{border:0;background:transparent;flex:1;padding:6px 10px;min-height:37px;color:var(--dim)}
+#mode button[aria-pressed=true]{color:white;background:#265784}
+#map{position:relative;max-width:min(100%,45vh);margin:0 auto}
+#radar{display:block;width:100%;border-radius:14px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:none;min-height:0;background:transparent;display:grid;place-items:center;padding:0}
+.pin span{background:#53b9ff;border:2px solid #fff;color:#091420;box-shadow:0 1px 7px #000a;min-width:18px;height:18px;line-height:14px;border-radius:12px;font-size:12px;font-weight:bold}
+.pin.target span{background:#ffba60}
+.pin.chosen span{outline:4px solid #ffffff6b}
+#tip{display:block;font-size:12px;text-align:center;margin-top:8px}
+.summary{justify-content:space-between;font-size:13px;margin:14px 0 8px}
+#clear,header button{min-height:36px;padding:4px 10px;background:transparent;color:var(--blue)}
+.card{display:flex;width:100%;align-items:center;text-align:left;white-space:normal;padding:13px 15px;border-radius:14px;margin-bottom:9px}
+.card div{flex:1;overflow-wrap:anywhere}
+.card strong{font-size:16px}
+.card small{display:block;margin-top:3px;font-size:13px}
+.card i{color:var(--blue);margin-left:10px;font:22px system-ui}
+#empty{text-align:center;padding:28px 12px;border:1px dashed var(--line);border-radius:14px}
+#detail img,video{width:100%;border-radius:12px;display:block;background:#000}
+#detail p{white-space:pre-wrap;overflow-wrap:anywhere;color:#e0eaf6;font-size:16px}
+h3{font-size:14px;color:var(--blue);margin:14px 0 5px}
+#detail button{margin-bottom:8px}
+#refresh{font-size:14px}
+</style>
+<header><b>NadeAssist</b><span>手机查询</span><button id="refresh" hidden>刷新</button></header>
+<form id="login" hidden>
+<h1>连接电脑端</h1>
+<p>打开电脑端「手机查询」，输入当前显示的 8 位配对码。</p>
+<input id="code" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" aria-label="配对码" required>
+<button>配对并查看</button>
+</form>
+<p id="message" role="status"></p>
+<main id="home" hidden>
+<div class="row"><select id="maps" aria-label="地图"></select><select id="side" aria-label="阵营"><option value="">全部阵营</option><option value="t">T 方</option><option value="ct">CT 方</option></select></div>
+<div class="row"><input type="search" id="query" maxlength="100" placeholder="搜索点位、名称或标签" aria-label="查询"><button id="favorite" aria-pressed="false">☆ 收藏</button></div>
+<div class="row"><select id="kind" aria-label="道具类型"></select><select id="pack" aria-label="道具包"></select></div>
+<div class="row" id="mode"><button id="start" aria-pressed="true">按起点</button><button id="target" aria-pressed="false">按落点</button><button id="plain" aria-pressed="false">列表</button></div>
+<div id="area">
+<div class="row"><select id="floor" aria-label="楼层"></select></div>
+<div id="map"><img id="radar" alt="本地雷达底图"><div id="pins"></div></div>
+<small id="tip"></small>
+</div>
+<div class="summary"><span id="count"></span><button id="clear">重置筛选</button></div>
+<div id="cards"></div>
+</main>
+<article id="detail" hidden><button id="back">‹ 返回列表</button><div id="content"></div></article>
+<script src="/mobile.js"></script></html>

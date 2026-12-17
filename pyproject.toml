@@ -1,0 +1,75 @@
+[project]
+name = "nadeassist"
+version = "1.7.0b1"
+description = "NadeAssist — CS2 智能道具助手（本地离线道具卡管理与剪辑工作台）"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { file = "LICENSE" }
+authors = [{ name = "NadeAssist" }]
+keywords = ["cs2", "lineups", "ffmpeg", "pyside6", "practice"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+]
+
+dependencies = [
+    "PySide6-Essentials>=6.7",
+    "PySide6-Addons>=6.7",
+    "yt-dlp>=2024.1",
+    "reportlab>=4.0,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+analysis = ["scenedetect>=0.6"]
+
+[project.scripts]
+nadeassist = "app.main:main"
+
+[project.gui-scripts]
+nadeassist-gui = "app.main:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "app",
+    "app.domain",
+    "app.storage",
+    "app.media",
+    "app.jobs",
+    "app.services",
+    "app.safety",
+    "app.game",
+    "app.analysis",
+    "app.ui",
+    "app.ui.widgets",
+]
+
+[tool.setuptools.package-data]
+"app.ui" = ["mobile/*.html", "mobile/*.js", "edge_break/*.json", "edge_break/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = ["N802", "N803", "N806", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true

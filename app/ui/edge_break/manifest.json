@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "NadeAssist · 休息页暂停",
+  "description": "仅在由休息助手标记的页面隐藏时暂停视频。",
+  "version": "1.0.0",
+  "content_scripts": [{
+    "matches": ["https://www.douyin.com/*", "https://www.bilibili.com/*"],
+    "js": ["pause.js"],
+    "run_at": "document_start"
+  }]
+}
