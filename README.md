@@ -8,9 +8,9 @@ A local-first CS2 lineup notebook for Windows. Clip your footage, organize lineu
 
 首个开源测试版 **v1.7.0-beta.1**。请先用新目录体验，升级前备份数据。[已知问题](RELEASE_NOTES.md)。目前提供源码，需安装 Python。应用从空白道具库开始，不附带游戏地图图片、教学视频或 Windows 安装包。
 
-![道具库界面]
+![道具库界面](docs/荒漠迷城起点道具库.png)
 
-![剪辑工作台，示例视频为合成测试信号](docs/荒漠迷城起点道具库.png)
+![剪辑工作台，示例视频为合成测试信号](docs/workbench.png)
 
 ## 从收藏到练会
 
